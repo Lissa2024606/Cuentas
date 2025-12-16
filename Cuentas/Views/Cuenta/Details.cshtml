@@ -1,0 +1,40 @@
+﻿@model Cuentas.Models.Cuenta
+
+@{
+    ViewData["Title"] = "Detalles";
+}
+
+<h1>Detalles</h1>
+
+<div class="card" style="width: 22rem;">
+    <div class="card-body">
+
+        <h5 class="card-title">
+            Cuenta # @Html.DisplayFor(model => model.numero)
+        </h5>
+
+        <h6 class="card-subtitle mb-2 text-body-secondary">
+            @Html.DisplayFor(model => model.descripcion)
+        </h6>
+
+        <p class="card-text">
+            <strong>Créditos:</strong>
+            @Html.DisplayFor(model => model.creditos) <br />
+
+            <strong>Débitos:</strong>
+            @Html.DisplayFor(model => model.debitos) <br />
+
+            <strong>Balance:</strong>
+            @Html.DisplayFor(model => model.balance)
+        </p>
+
+        <a asp-action="Edit" asp-route-id="@Model?.Id" class="card-link">
+            
+        </a>
+
+        <a asp-action="Index" class="card-link">
+            Listado
+        </a>
+
+    </div>
+</div>

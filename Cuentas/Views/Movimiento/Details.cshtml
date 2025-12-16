@@ -1,0 +1,50 @@
+﻿@model Cuentas.Models.Movimiento
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<h4>Movimiento</h4>
+<hr />
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Campo</th>
+            <th>Detalle</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>@Html.DisplayNameFor(model => model.Tipo)</td>
+            <td>@Html.DisplayFor(model => model.Tipo)</td>
+        </tr>
+        <tr>
+            <td>@Html.DisplayNameFor(model => model.Concepto)</td>
+            <td>@Html.DisplayFor(model => model.Concepto)</td>
+        </tr>
+        <tr>
+            <td>@Html.DisplayNameFor(model => model.Monto)</td>
+            <td>@Html.DisplayFor(model => model.Monto)</td>
+        </tr>
+        <tr>
+            <td>@Html.DisplayNameFor(model => model.Fecha)</td>
+            <td>@Html.DisplayFor(model => model.Fecha)</td>
+        </tr>
+        <tr>
+            <td>@Html.DisplayNameFor(model => model.IdCuenta)</td>
+            <td>@Html.DisplayFor(model => model.IdCuenta)</td>
+        </tr>
+    </tbody>
+</table>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-warning">
+        Edit
+    </a>
+    <a asp-action="Index" class="btn btn-secondary">
+        Back to List
+    </a>
+</div>

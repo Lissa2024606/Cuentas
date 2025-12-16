@@ -1,0 +1,46 @@
+﻿@model Cuentas.Models.Movimiento
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>Delete</h1>
+
+<h3>¿Estás seguro que deseas eliminar este movimiento?</h3>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Campo</th>
+            <th>Detalle</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>@Html.DisplayNameFor(model => model.Tipo)</td>
+            <td>@Html.DisplayFor(model => model.Tipo)</td>
+        </tr>
+        <tr>
+            <td>@Html.DisplayNameFor(model => model.Concepto)</td>
+            <td>@Html.DisplayFor(model => model.Concepto)</td>
+        </tr>
+        <tr>
+            <td>@Html.DisplayNameFor(model => model.Monto)</td>
+            <td>@Html.DisplayFor(model => model.Monto)</td>
+        </tr>
+        <tr>
+            <td>@Html.DisplayNameFor(model => model.Fecha)</td>
+            <td>@Html.DisplayFor(model => model.Fecha)</td>
+        </tr>
+        <tr>
+            <td>@Html.DisplayNameFor(model => model.IdCuenta)</td>
+            <td>@Html.DisplayFor(model => model.IdCuenta)</td>
+        </tr>
+    </tbody>
+</table>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <input type="submit" value="Delete" class="btn btn-danger" />
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</form>

@@ -1,0 +1,48 @@
+﻿@model IEnumerable<Cuentas.Models.Cuenta>
+
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create</a>
+</p>
+
+<table class="table table-dark table-striped">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.numero)</th>
+            <th>@Html.DisplayNameFor(model => model.descripcion)</th>
+            <th>@Html.DisplayNameFor(model => model.creditos)</th>
+            <th>@Html.DisplayNameFor(model => model.debitos)</th>
+            <th>@Html.DisplayNameFor(model => model.balance)</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+@foreach (var item in Model)
+{
+        <tr class="@(item.balance < 0 ? "table-active" : "")">
+            <td>@Html.DisplayFor(modelItem => item.numero)</td>
+            <td>@Html.DisplayFor(modelItem => item.descripcion)</td>
+            <td>@Html.DisplayFor(modelItem => item.creditos)</td>
+            <td>@Html.DisplayFor(modelItem => item.debitos)</td>
+            <td>@Html.DisplayFor(modelItem => item.balance)</td>
+            <td>
+                @(item.balance < 0 ? "Inactivo" : "Activo")
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Edit</a>
+                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">Details</a>
+                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+
